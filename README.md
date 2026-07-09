@@ -34,6 +34,49 @@ repo-chat-app/
   start.sh              # convenience script: starts Ollama (if needed) + server
 ```
 
+## Setup from scratch (fresh clone)
+
+`bin/` and `ollama-models/` are gitignored (the binaries are large and
+platform-specific, and the model weights are ~5GB), so a fresh clone only
+has the source code. Before `./start.sh` will work, you need to fetch those
+yourself:
+
+1. **Download the portable Ollama binary** for your platform into `bin/`
+   (no admin/Homebrew required). For Apple Silicon macOS:
+
+   ```bash
+   mkdir -p bin
+   curl -fL -o /tmp/ollama-darwin.tgz https://ollama.com/download/ollama-darwin.tgz
+   tar -xzf /tmp/ollama-darwin.tgz -C bin
+   rm /tmp/ollama-darwin.tgz
+   chmod +x bin/ollama
+   ```
+
+   (If you *do* have admin rights, `brew install ollama` or the official
+   installer from [ollama.com/download](https://ollama.com/download) work
+   too — just make sure `ollama` is on your `PATH` or update `start.sh`.)
+
+2. **Pull the model** into this project's local model directory (keeps
+   weights self-contained instead of `~/.ollama`):
+
+   ```bash
+   OLLAMA_MODELS="$(pwd)/ollama-models" bin/ollama serve &
+   OLLAMA_MODELS="$(pwd)/ollama-models" bin/ollama pull llama3.1:8b
+   ```
+
+   (Swap `llama3.1:8b` for whatever you set `OLLAMA_MODEL` to — see
+   Configuration below.)
+
+3. **Run the app**:
+
+   ```bash
+   ./start.sh
+   ```
+
+`bin/gh` (the GitHub CLI) is unrelated to running the app — it was only
+used once, locally, to push this repo to GitHub, and isn't a runtime
+dependency.
+
 ## Running it
 
 ```bash
