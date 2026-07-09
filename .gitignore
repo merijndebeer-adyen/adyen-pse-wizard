@@ -1,0 +1,10 @@
+# Portable Ollama binary + downloaded model weights (multi-GB, not for git).
+bin/
+ollama-models/
+
+# Runtime logs.
+*.log
+
+# Python
+__pycache__/
+*.pyc

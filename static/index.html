@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adyen PSE Wizard</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%99%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-sparkles" aria-hidden="true"></div>
+  <main class="container">
+    <header class="app-header">
+      <div class="app-icon wizard-idle">🧙</div>
+      <div>
+        <h1>Adyen PSE Wizard <span class="wand">🪄</span></h1>
+        <p class="subtitle">Ask the wizard anything about your local code repositories.</p>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="card-title-row">
+        <h2><span class="step-badge">1</span> Choose repositories</h2>
+        <span id="selected-count" class="pill pill-muted">0 selected</span>
+      </div>
+
+      <input id="repo-search" type="text" placeholder="Filter repositories…" autocomplete="off">
+
+      <div id="repo-list" class="repo-list">
+        <p class="empty-hint">Loading repositories…</p>
+      </div>
+
+      <div class="repo-actions">
+        <button id="select-all-btn" class="btn-link" type="button">Select all</button>
+        <button id="clear-selection-btn" class="btn-link" type="button">Clear</button>
+      </div>
+    </section>
+
+    <section id="query-section" class="card hidden">
+      <h2><span class="step-badge">2</span> Ask the wizard</h2>
+      <textarea id="question" rows="3" placeholder="e.g. What does this repo do? Where is the entry point? How are these repos related?"></textarea>
+      <button id="ask-btn" type="button">🪄 Cast query</button>
+      <div id="status" class="status"></div>
+    </section>
+
+    <section id="answer-section" class="card hidden">
+      <div class="card-title-row">
+        <h2><span class="step-badge">3</span> The wizard speaks</h2>
+        <button id="copy-btn" class="btn-link" type="button" title="Copy answer as text">Copy</button>
+      </div>
+      <div id="stats-bar" class="stats-bar"></div>
+      <div id="answer" class="answer"></div>
+    </section>
+  </main>
+  <script src="markdown.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
